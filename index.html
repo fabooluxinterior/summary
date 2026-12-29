@@ -228,15 +228,12 @@
             .tables-wrapper { max-height: none; overflow: visible; padding: 0; margin: 0;}
             
             table { border-collapse: collapse; font-size: 10pt !important; width: 100%; border: 1px solid #000 !important; }
-            /* Header prints once per section; rooms flow on to the next page without gaps */
+            /* Header prints once per section; a room that does not fit moves whole to the next page */
             thead { display: table-row-group; break-inside: avoid; break-after: avoid; }
-            tbody { display: table-row-group; break-inside: auto; }
+            tbody { display: table-row-group; break-inside: avoid; page-break-inside: avoid; }
             .keep-together { break-inside: avoid; page-break-inside: avoid; }
             .keep-with-previous { break-before: avoid; page-break-before: avoid; }
-            /* Rows holding a merged room cell must be allowed to split, or the whole room jumps to the next page */
             tr { break-inside: avoid; page-break-inside: avoid; }
-            tr:has(> td[rowspan]) { break-inside: auto; page-break-inside: auto; }
-            thead tr, thead tr:has(> td[rowspan]) { break-inside: avoid; page-break-inside: avoid; }
             th, td { border: 1px solid #000000 !important; padding: 8px 10px !important; color: #000000 !important; vertical-align: middle !important; background-color: #ffffff !important; }
             
             .manual-input { border: none !important; padding: 0 !important; background: transparent !important; min-width: auto !important; display: inline !important;}
